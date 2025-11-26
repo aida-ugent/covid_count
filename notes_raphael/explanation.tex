@@ -1,0 +1,307 @@
+% \maketitle
+
+% \begin{abstract}
+% A brief summary of your document.
+% \end{abstract
+
+% \ptitle{Describing the population}
+% A given individual can recieve a certain number of doses.
+% Suppose we consider a certain week $t$.
+% The population can be partitioned into those who have received $1$ to $k$ doses. ($k=5$ is the maximum number of doses considered here).
+% Let $N_{d}(t)$ be the number of individuals who have received $d$ doses by week $t$.
+
+% Among those who have received $d$ doses, some have received their last dose
+% recently and some a long time ago. Let $w$ be a time window (in weeks). We
+% partition the individuals who have received $d$ doses into those who have
+% received their last dose within the last $w$ weeks and those who have not.
+
+% Let $N_{d,w}(t)$ be the number of individuals who have received $d$ doses by
+% week $t$ and whose last dose was administered within the last $w$ weeks.
+
+% Note that $w$ cannot be larger than $t$ (the time since the start of the
+% vaccination campaign). At most $w=t$ which means that the individual has
+% received only dose $1$ at week $t=1$ and no other doses since then.
+
+% Since we have a partition, we can define the proportions: $P_{d}(t) =
+%     \frac{N_{d}(t)}{N}$ and $P_{d,w}(t) = \frac{N_{d,w}(t)}{N}$ where $N$ is the
+% total population size.
+
+% Let $D_{d,w}(t)$ be the number of individuals who died in week $t$ among those
+% who have received their $d$-th dose exactly $w$ weeks ago.
+
+% Let $S_{d,w}(t) = N_{d,w}(t) - D_{d,w}(t)$ be the number of individuals who
+% survived in week $t$ among those who have received their $d$-th dose exactly
+% $w$ weeks ago.
+
+% Let $D_{d,w}=\sum_{t} D_{d,w}(t)$ be the total number of deaths among those who
+% have received their $d$-th dose exactly $w$ weeks ago.
+
+% Let $S_{d,w}=\sum_{t} S_{d,w}(t)$ be the total number of survivors among those
+% who have received their $d$-th dose exactly $w$ weeks ago.
+
+For a given week, we observe for every individual $i$:
+
+$V_i \in \{0,1\}$ : vaccination status (1 if vaccinated, 0 if not)
+$D_i \in \{0,1\}$ : whether the individual died during that week.
+$S_i = 1 - D_i$ : survival status (1 if survived, 0 if died)
+$I_i \in \{0,1\}$ : infection status (1 if infected, 0 if not)
+
+Knowing that the individual got infected and vaccinated or not, you have a
+certain probability of dying (or surviving) during that week.
+
+What we want essentially is for the vaccine to increase the probability of
+surviving given infection:
+
+\begin{align*}
+    p(D_i=1 | I_i=1, V_i=1) < p(D_i=1 | I_i=1, V_i=0)
+\end{align*}
+
+\ptitle{Vaccine Effectiveness (VE) definition}
+The Vaccine Effectiveness (VE) is defined as the relative reduction in the
+probability of dying given infection for vaccinated vs unvaccinated individuals:
+\begin{align*}
+    e= 1 - \frac{p(D_i=1 | I_i=1, V_i=1)}{p(D_i=1 | I_i=1, V_i=0)}
+\end{align*}
+\ptitle{A key assumption: negligeable non-infected mortality rate}
+In principle, the probability of dying may be decomposed as
+
+\begin{align*}
+    p(D=1|V=v)
+     & = p(D=1,I=1|V=v)+p(D=1,I=0|V=v)                        \\
+     & = p(I=1|V=v) p(D=1|I=1,V=v)+ p(I=0|V=v) p(D=1|I=0,V=v) \\
+\end{align*}
+Given that vaccination doesn't impact the risk of getting infected we have $p(I=1|V=1)=p(I=1|V=0)= q$.
+Thus,
+\begin{align*}
+    p(D=1|V=v)
+     & = q p(D=1|I=1,V=v)+ (1-q) p(D=1|I=0,V=v) \\
+\end{align*}
+
+% \newcommand{\muchsmallerthan}{\mathrel{\substack{< \\ \mu}}}
+The negligeable non-infected mortality rate assumption states that
+$p(D=1|I=0,V=v) << p(D=1|I=1,V=v)$ for $v\in\{0,1\}$. Under this assumption, we
+have approximately:
+\begin{align*}
+    p(D=1|V=v)
+     & \approx q p(D=1|I=1,V=v) \\
+\end{align*}
+
+As a result, the Vaccine Effectiveness can be approximated as:
+\begin{align*}
+    e
+     & \approx 1 - \frac{p(D=1 | V=1)}{p(D=1 | V=0)}
+\end{align*}
+
+Such that we have the relationship
+\begin{align*}
+    p(D=1|V=1)= (1-e) p(D=1|V=0)
+\end{align*}
+
+Compared to no vaccine, the probability of dying decreases by a factor $(e)$ if
+vaccinated. When $e=1$, the vaccine is fully effective: after vaccine, it's
+very unlikely to die given an infection.
+
+When $e\leq 0$, the vaccine is not effective at all: the probability of dying
+increases when given the vaccine. 
+
+\ptitle{Expected number of lives saved by the
+    vaccine}
+
+Let $c=p(V=1)$ be the vaccination coverage (probability of being vaccinated,
+typically estimated by the proportion of vaccinated people). Let's calculate
+the complete probability of dying
+
+\begin{align*}
+    p(D=1)
+     & = (1-e)p(D=1|V=0)c+ p(D=1|V=0)(1-c) \\
+     & = p(D=1|V=0)\brackets{(1-e)c+(1-c)} \\
+     & = p(D=1|V=0)\brackets{c-ec+1-c} \\
+     & = p(D=1|V=0)\brackets{1-ec} \\
+\end{align*}
+
+
+
+In contrast, in a counterfactual world with no vaccination (i.e. \(V=0\) for
+everyone), the death probability would be $p(D=1|V=0)$. Using the relationship above we have that $p(D=1|V=0) = \frac{p(D=1)}{1-ec}$. 
+
+\paragraph{Difference in probabilities.}
+The (per-person) difference in death probability between the no-vaccine world
+and the observed world is
+\begin{align*}
+\Delta p
+&\equiv p(D=1|V=0) - \Pr(D=1) \\
+&=(1 - ec)^{-1} \Pr(D=1) - \Pr(D=1) \\
+&= \Pr(D=1) \left( \frac{1}{1 - ec} - 1 \right) \\
+&= \Pr(D=1) \left(\frac{ec}{1 - ec} \right) \\
+\end{align*}
+
+If the population size is \(m\), the expected number of lives saved by the vaccine is thus
+\[
+\mathbb{E}[Y_0 - Y]
+= m \cdot \Delta p
+= m \cdot \Pr(D=1) \left(\frac{ec}{1 - ec} \right).
+\]
+
+Using the law of large numbers we know that $p(D=1)\approx \frac{1}{m}\sum_{i=1}^{m} D_i$ where $D_i$ is the death indicator for individual $i$. Thus the expected number of lives saved can be estimated as
+\[
+\mathbb{E}[Y_0 - Y]
+\approx Y \left(\frac{ec}{1 - ec} \right).
+\]
+where $Y=\sum_{i=1}^{m} D_i$ is the observed number of deaths. 
+
+
+From Here: continue
+- Stratification per week: doesn't change much, we can just condition everything on the week 
+- Stratification per time since last dose: to clarify
+
+
+\ptitle{Several vaccination statuses}
+
+Each individual may have received a certain number of vaccine doses.
+
+Let
+\[
+    V_i \in \{0,1,\ldots,5\}
+\]
+denote the number of doses received by individual \(i\). Let \(I_i\in\{0,1\}\)
+indicate infection and \(D_i\in\{0,1\}\) indicate death.
+
+\vspace{0.2cm}
+\noindent\textbf{Dose-specific protection.}
+Dose \(d\) is considered beneficial if it lowers the conditional probability of
+death given infection relative to the previous dose:
+\[
+    \Pr(D_i=1 \mid I_i=1, V_i=d)
+    <
+    \Pr(D_i=1 \mid I_i=1, V_i=d-1).
+\]
+
+Define the (incremental) vaccine effectiveness of dose \(d\) versus dose
+\(d-1\) as
+\[
+    VE(d \text{ vs } d{-}1)
+    =
+    1 -
+    \frac{\Pr(D_i=1 \mid I_i=1, V_i=d)}
+    {\Pr(D_i=1 \mid I_i=1, V_i=d-1)}.
+\]
+
+If instead we measure dose \(d\) relative to being unvaccinated, we obtain
+\[
+    VE(d \text{ vs unvaccinated})
+    =
+    1 -
+    \frac{\Pr(D_i=1 \mid I_i=1, V_i=d)}
+    {\Pr(D_i=1 \mid I_i=1, V_i=0)}.
+\]
+
+\vspace{0.2cm}
+\noindent\textbf{Contribution of dose \(d\).}
+For a dose to contribute positively to survival among infected individuals, we require
+\[
+    \Pr(S_i=1 \mid I_i=1, V_i=d)
+    >
+    \Pr(S_i=1 \mid I_i=1, V_i=d-1),
+\]
+where \(S_i = 1 - D_i\) denotes survival.
+
+
+\vspace{0.2cm}
+
+\noindent\textbf{What we can estimate.}
+In practice, for a given week, the available data typically include:
+\begin{itemize}
+    \item reported number of infections,
+    \item distribution of individuals by vaccination status (number of doses),
+    \item reported number of deaths.
+\end{itemize}
+These quantities allow estimation of death probabilities by vaccination status, and hence of the Vaccine Effectiveness expressions above.
+
+\clearpage
+\section*{To Do / Explore List}
+
+\begin{enumerate}
+
+    \item \textbf{Clarify the attribution problem}
+          \begin{enumerate}
+              \item Write down explicitly why $VE(d)$ (vs unvaccinated) over-attributes protection
+                    to dose $d$.
+              \item Construct a simple numerical example illustrating double counting.
+              \item Formalize the distinction between:
+                    \[
+                        VE(d \text{ vs unvaccinated}) \qquad \text{and} \qquad \Delta VE(d \text{ vs } d-1).
+                    \]
+          \end{enumerate}
+
+    \item \textbf{Derive an incremental (marginal) dose effect}
+          \begin{enumerate}
+              \item Define $VE_{d,t}$ with lags and waning.
+              \item Define the counterfactual $VE^\star_{d-1,t}$ (protection if dose $d$ had not
+                    been taken).
+              \item Compute the incremental effect:
+                    \[
+                        \Delta VE_{d,t} = VE_{d,t} - VE^\star_{d-1,t}.
+                    \]
+              \item Explore two counterfactual approximations:
+                    \begin{enumerate}
+                        \item naive: $VE^\star_{d-1,t} = VE_{d-1,t}$,
+                        \item improved: $VE^\star_{d-1,t} = VE_{d-1,t+\bar{\tau}_d}$ where $\bar{\tau}_d$ is
+                              mean inter-dose spacing.
+                    \end{enumerate}
+          \end{enumerate}
+
+    \item \textbf{Define dose-specific fractional contributions}
+          \begin{enumerate}
+              \item Compute
+                    \[
+                        A^{\text{inc}}_{d,w} = \sum_t \Delta VE_{d,t}\,PV_{d,t,w}.
+                    \]
+              \item Check that $\sum_d A^{\text{inc}}_{d,w} = A_w$ (total fractional risk
+                    reduction).
+              \item Compute dose-attributed lives saved:
+                    \[
+                        L^{\text{inc}}_d(w) = \frac{A^{\text{inc}}_{d,w}}{1-A_w}\,D_{\mathrm{obs}}(w).
+                    \]
+          \end{enumerate}
+
+    \item \textbf{Compare with the original method}
+          \begin{enumerate}
+              \item Express clearly the paper's attribution:
+                    \[
+                        L^{\text{paper}}_d(w) = \frac{A_{d,w}}{1-A_w}\,D_{\mathrm{obs}}(w),
+                    \]
+                    where $A_{d,w}$ uses $VE_d$ (vs unvaccinated).
+              \item Show analytically why this assigns previous doses' benefits to dose $d$.
+              \item Create a toy simulation to compare $L^{\text{paper}}_d$ vs $L^{\text{inc}}_d$.
+          \end{enumerate}
+
+    \item \textbf{Optional: Shapley attribution}
+          \begin{enumerate}
+              \item Define the feature set $\mathcal{D}=\{1,\ldots,5\}$.
+              \item Define $L(S)$ = lives saved if only doses in subset $S$ exist.
+              \item Write the Shapley value:
+                    \[
+                        \phi_d =
+                        \sum_{S\subseteq \mathcal{D}\setminus\{d\}}
+                        \frac{|S|!\,(|\mathcal{D}|-|S|-1)!}{|\mathcal{D}|!}\,
+                        \big[L(S\cup\{d\}) - L(S)\big].
+                    \]
+              \item Note that $\sum_d \phi_d = L_{\text{total}}$ (no double counting).
+              \item Plan a small numerical experiment with 3 doses to understand behaviour.
+          \end{enumerate}
+
+    \item \textbf{Check conceptual assumptions}
+          \begin{enumerate}
+              \item Confirm meaning of $VE_{d,t}$ in the original paper.
+              \item Check whether eis measured vs unvaccinated or vs previous dose.
+              \item Note structural assumptions (reporting delays, brand homogeneity, etc.).
+          \end{enumerate}
+
+    \item \textbf{Later extensions}
+          \begin{enumerate}
+              \item Explore attribution of effect on infection vs attribution of effect on death.
+              \item Consider a structural causal model linking $(V,I,D)$.
+              \item Write a clean DAG for doses and risks over time.
+          \end{enumerate}
+
+\end{enumerate}

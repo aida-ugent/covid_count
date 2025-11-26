@@ -1,0 +1,16 @@
+"ReportCountry","TargetGroup","Denominator","TotalDeathsObserved","TotalDeathsExpected","TotalLivesSaved","PercentReduction","LivesSavedDose1","LivesSavedDose2","LivesSavedDose3","LivesSavedDose4","LivesSavedDose5"
+"Iceland","Age 25-49",131004,1,2,1,50,0,0,1,0,0
+"Iceland","Age 25-49",133140,1,2,1,50,0,0,1,0,0
+"Iceland","Age 25-49",136438,1,2,1,50,0,0,1,0,0
+"Iceland","Age 50-59",43992,6,16,10,62.5,0,0,10,0,0
+"Iceland","Age 50-59",43671,6,16,10,62.5,0,0,10,0,0
+"Iceland","Age 50-59",44072,6,16,10,62.5,0,0,10,0,0
+"Iceland","Age 60-69",37414,13,43,30,69.8,0,0,23,7,0
+"Iceland","Age 60-69",38279,13,43,30,69.8,0,0,23,7,0
+"Iceland","Age 60-69",38939,13,43,30,69.8,0,0,23,7,0
+"Iceland","Age 70-79",22890,56,196,140,71.4,0,4,105,31,0
+"Iceland","Age 70-79",24149,56,196,140,71.4,0,4,105,31,0
+"Iceland","Age 70-79",25294,56,196,140,71.4,0,4,105,31,0
+"Iceland","Age 80+",12602,159,520,361,69.4,0,0,256,101,4
+"Iceland","Age 80+",12795,159,520,361,69.4,0,0,256,101,4
+"Iceland","Age 80+",13089,159,520,361,69.4,0,0,256,101,4

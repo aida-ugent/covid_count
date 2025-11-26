@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+
+\usepackage{subcaption}
+\usepackage{amsmath, amssymb,amsthm}
+
+% Import for bibliography of style author-year
+\usepackage{natbib}
+
+\geometry{margin=1in}
+
+\input{preamble.tex}
+% \title{Your Title Here}
+% \author{Your Name}
+\date{\today}
+
+\newcommand{\lc}{\lambda_c}
+\newcommand{\lcdot}{\dot{\lambda}_c}
+\newcommand{\lw}{\lambda_w}
+\newcommand{\lwdot}{\dot{\lambda}_w}
+
+\begin{document}
+
+\input{full.tex}
+\bibliographystyle{plainnat}
+\bibliography{references.bib}
+\end{document}

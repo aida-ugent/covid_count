@@ -1,0 +1,188 @@
+
+% \section*{A summary of the project (as I understand it)}
+% The goal is to study bias amplification in dynamic networks.
+
+% The idea is as follows: we consider the set of dynamic networks $\Hcal = \{u, v, t\}$, or equivalently, the matrix $\Ybb$ of edge-level counting measures $\Ybb_{ij}(B)$, representing the count of interactions for each node pair $(i, j)$ over a time interval $B = [a, b]$.
+
+% We assume that we have a generative model $\Pbb_{\theta}$ over the set of such dynamic networks. For instance, $\Pbb_{\theta}$ can be specified through the global conditional intensity function
+
+% \begin{align*}
+%     \Lambda_{\theta}(t|\Hcal_t) \in \R^{n\times n},
+% \end{align*}
+
+% whose entries are $\lambda_{ij}(t|\Hcal_t)$.
+
+% \begin{example}
+%     Examples of such models include an inhomogeneous Poisson process model, where $\Lambda(t|\Hcal_t) = \Lambda(t)$ is independent of the history.
+
+%     Another example is the modified Hawkes process of \cite{Perez2025}, where the parameters influence the intensity function through $\mu$, $\alpha$, and $\beta$. More precisely, the parameters correspond to the embeddings, the linear weights within $\alpha$, and the $\beta$. In any case, this defines a joint generative model over the edge-level counting processes.
+
+%     Finally, a full Hawkes process model could be defined through an $M \times M$ kernel matrix $\Phi(t)$, where $M$ is the number of node pairs:
+
+%     \begin{align*}
+%         \lambda_{e}(t) = \mu_e + \sum_{e'} \int_{0}^{t} \phi_{e e'}(t-s) \, d\Ybb_{e'}(s),
+%     \end{align*}
+
+%     where each $e$ denotes a node pair $(i, j)$, and $\phi_{e e'}$ is the kernel measuring the influence of events on edge $e'$ on edge $e$.
+% \end{example}
+
+% Given this generative model, we can simulate the dynamic network using an Ogata/thinning-like procedure.  
+% This provides a sampling mechanism that allows us to generate new networks $\Hcal \sim \Pbb_{\theta}$.
+
+% Next, we assume that, given a dynamic network $\Hcal$, we can compute some bias measure $F(\Hcal)$ that quantifies bias amplification within the dynamic network. This function may also depend on time.
+
+% Depending on the application, we may be interested in quantities such as
+
+% \begin{align*}
+%     \E_{\Hcal \sim \Pbb_{\theta}}[F(\Hcal)].
+% \end{align*}
+
+% Alternatively, bias amplification can be defined directly in terms of fairness properties of the generative model $\Pbb_{\theta}$. For instance, we may define a fairness measure $F(\Pbb_{\theta})$ that quantifies how fair the generative model itself is.  
+% The previous example fits this framework: if $\Ftilde(\Hcal)$ measures fairness for a given dynamic network $\Hcal$, then we can define
+% \begin{align*}
+%     F(\Pbb_{\theta}) = \E_{\Hcal \sim \Pbb_{\theta}}[\Ftilde(\Hcal)].
+% \end{align*}
+
+% \ptitle{Possible Research question 1}
+
+% What is the effect of $\theta$ on the bias metric $F$? We could imagine the project as looking at the correlation between parameters $\theta$ and value of bias measure $F(\Pbb_{\theta})$.  
+% For instance, we could study how the self-excitation parameters $\alpha_{e,e'}$ in a Hawkes process influence bias amplification:
+% \begin{align*}
+%     \phi_{e e'}(t) = \alpha_{e e'} \exp(-\beta t).
+% \end{align*}
+
+% Or we could place ourselves in a more simplified discrete time setting, where at each time step $t=1,\ldots,T$, we sample an adjacency matrix $A_t$ from a stochastic block model with parameters influenced by the previous adjacency matrix $A_{t-1}$. For each time step, we have a probability matrix $P_t$ specified by the intra-community and inter-community probabilities $p_{in}(t)$ and $p_{out}(t)$, and then we create a self-reinforcement mechanism such that $p_{in}(t)$ increases with the number of intra-community edges at time $t-1$, and $p_{out}(t)$ increases with the number of inter-community edges at time $t-1$. $\theta$ in that case could be the reinforcement parameters, and we could study their effect on bias amplification over time. (note: this would be kind of naive, since we are manually "hard coding" a bias amplification mechanism. )
+
+% \ptitle{Possible Research question 2}
+ 
+% We could try to do intervention: suppose we have a model $\P_{\theta}$ which generates event history $\Hcal_t$ up to time $t$, with observed fairness measure $F(\Hcal_t)$. Maybe we want to "steer" the network in a certain direction by setting $\theta$ to another value $\theta'$ such that $F(\Hcal_{t+\Delta_t})$ reaches a desired region (maybe less homophily or something like this.) 
+
+% For instance, suppose $F(\Hcal_t)$ measures homophily of the network up to time $t$ or something like this. Suppose that we want to reduce homophily by a certain value $c$: we want $F(\Hcal_{t+\Delta_t})\leq F(\Hcal_t) - c$. What is the "minimal" change $\Delta \theta$ such that we have this? 
+
+% Or we can work with homophily measures which work on the generative model itself (like what the mean-field approximation does): suppose that the metric $F$ is able to give an instantaneous measure of the fairness of the generative model. So we have something like $F(\Lambda_{\theta}, t)\deltaequal F(\Lambda_{\theta}(t|\Hcal_t))$. Maybe what we want to assess: 
+
+% \begin{itemize}
+%     \item By how much do I have  to change $\theta \leftarrow \theta+\Delta\theta$ such that I have $F(\Lambda_{\theta+\Delta\theta}, t+\Delta_t) \leq F(\Lambda_{\theta}, t) - c$?
+%     \item Or maybe, how does $F(\Lambda_{\theta}, t)$ evolve over time, and how does it depend on $\theta$? 
+% \end{itemize}
+
+% Maybe given a certain $\theta$, $F(\Lambda_{\theta}, t)$ follows a certain ODE/SDE, and then the influence of $\theta$ on the dynamics of $F$ can be studied by looking at the effect of $\theta$ on the coefficients of the ODE/SDE.
+
+\section*{A Summary of the Project (as I Understand It)}
+
+
+The goal is to study \textbf{bias amplification in dynamic networks}.
+
+The idea is as follows: we consider the set of dynamic networks $\Hcal = \{u, v, t\}$, or equivalently, the matrix $\Ybb$ of edge-level counting measures $\Ybb_{ij}(B)$, representing the number of interactions between each node pair $(i, j)$ over a time interval $B = [a, b]$.
+
+
+\ptitle{Generative Model of Dynamic Networks}
+We assume that we have a generative model $\Pbb_{\theta}$ defined over the set of such dynamic networks. For instance, $\Pbb_{\theta}$ can be specified through a global conditional intensity function
+
+\begin{align*}
+    \Lambda_{\theta}(t|\Hcal_t) \in \R^{n\times n},
+\end{align*}
+
+whose entries are given by $\lambda_{ij}(t|\Hcal_t)$.
+
+\begin{example}
+    Examples of such models include:
+    \begin{itemize}
+        \item \textbf{Inhomogeneous Poisson process model:} where $\Lambda(t|\Hcal_t) = \Lambda(t)$ is independent of the history.
+        \item \textbf{Modified Hawkes process} (as in \cite{Perez2025}): where the parameters influence the intensity function through $\mu$, $\alpha$, and $\beta$. More precisely, the parameters correspond to the embeddings, the linear weights within $\alpha$, and the $\beta$ values. This formulation defines a joint generative model over the edge-level counting processes.
+        \item \textbf{Full Hawkes process model:} defined through an $M \times M$ kernel matrix $\Phi(t)$, where $M$ is the number of node pairs. In this case,
+        \begin{align*}
+            \lambda_{e}(t) = \mu_e + \sum_{e'} \int_{0}^{t} \phi_{e e'}(t-s) \, d\Ybb_{e'}(s),
+        \end{align*}
+        where each $e$ denotes a node pair $(i, j)$, and $\phi_{e e'}$ is the kernel measuring the influence of events on edge $e'$ over edge $e$.
+    \end{itemize}
+\end{example}
+
+Given this generative model, we can simulate dynamic networks using an Ogata/thinning-like procedure.  
+This provides a sampling mechanism that allows us to generate new networks $\Hcal \sim \Pbb_{\theta}$.
+
+\ptitle{Bias Measure}
+
+Next, we assume that, given a dynamic network $\Hcal$, we can compute a bias measure $F(\Hcal)$ that quantifies bias amplification within the network. This function may also depend on time.
+
+Depending on the application, we may be interested in quantities such as
+\begin{align*}
+    \E_{\Hcal \sim \Pbb_{\theta}}[F(\Hcal)].
+\end{align*}
+
+Alternatively, bias amplification can be defined directly in terms of the fairness properties of the generative model $\Pbb_{\theta}$.  
+In this case, we can define a fairness measure $F(\Pbb_{\theta})$ that quantifies how fair the generative model itself is.  
+If $\Ftilde(\Hcal)$ measures fairness for a given dynamic network $\Hcal$, then we define
+\begin{align*}
+    F(\Pbb_{\theta}) = \E_{\Hcal \sim \Pbb_{\theta}}[\Ftilde(\Hcal)].
+\end{align*}
+
+
+\subsection*{Possible Research Questions}
+\ptitle{Possible Research Question 1: Effect of Parameters on Bias}
+
+What is the effect of $\theta$ on the bias metric $F$?  
+We could formulate the project as examining the correlation between the model parameters $\theta$ and the value of the bias measure $F(\Pbb_{\theta})$.
+
+For example, we could study how the self-excitation parameters $\alpha_{e,e'}$ in a Hawkes process influence bias amplification:
+\begin{align*}
+    \phi_{e e'}(t) = \alpha_{e e'} \exp(-\beta t).
+\end{align*}
+
+Alternatively, we could adopt a simplified discrete-time setting. At each time step $t = 1, \ldots, T$, we sample an adjacency matrix $A_t$ from a stochastic block model (SBM) with parameters influenced by the previous adjacency matrix $A_{t-1}$.  
+For each time step, we define a probability matrix $P_t$ based on intra-community and inter-community probabilities $p_{in}(t)$ and $p_{out}(t)$.  
+We then introduce a self-reinforcement mechanism such that:
+- $p_{in}(t)$ increases with the number of intra-community edges at time $t-1$, and  
+- $p_{out}(t)$ increases with the number of inter-community edges at time $t-1$.
+
+In this case, $\theta$ could represent the reinforcement parameters, and we could study their effect on bias amplification over time.  
+(Note: this would be somewhat naive, since it explicitly “hard-codes” a bias amplification mechanism.)
+
+
+\ptitle{Possible Research Question 2: Intervention and Control of Bias Dynamics}
+
+\subparagraph{Changing the simulation parameters?}
+We could also consider an \emph{intervention} perspective.  
+Suppose we have a model $\P_{\theta}$ that generates an event history $\Hcal_t$ up to time $t$, with an observed fairness measure $F(\Hcal_t)$.  
+We may wish to steer the network dynamics by modifying the parameters $\theta$ to a new value $\theta'$ such that the future fairness measure $F(\Hcal_{t+\Delta_t})$ falls within a desired region (e.g., representing reduced homophily).
+
+
+For example, if $F(\Hcal_t)$ measures the level of homophily in the network up to time $t$, we might want to reduce homophily by a certain amount $c$, i.e.,
+\begin{align*}
+    F(\Hcal_{t+\Delta_t}) \leq F(\Hcal_t) - c.
+\end{align*}
+We could then ask: what is the minimal parameter change $\Delta \theta$ required to achieve this?
+
+Alternatively, we might consider fairness metrics defined directly on the generative model itself (as in mean-field approximations).  
+Suppose that the metric $F$ can provide an instantaneous fairness measure for the generative model, such that
+\begin{align*}
+    F(\Lambda_{\theta}, t) \doteq F(\Lambda_{\theta}(t|\Hcal_t)).
+\end{align*}
+We could then study:
+\begin{itemize}
+    \item How much must we change $\theta \leftarrow \theta + \Delta\theta$ to achieve 
+    \[
+    F(\Lambda_{\theta+\Delta\theta}, t+\Delta_t) \leq F(\Lambda_{\theta}, t) - c?
+    \]
+    \item How does $F(\Lambda_{\theta}, t)$ evolve over time, and how does this evolution depend on $\theta$?
+\end{itemize}
+
+It may also be possible that, for a given $\theta$, the function $F(\Lambda_{\theta}, t)$ follows a certain ODE or SDE.  
+In that case, the influence of $\theta$ on the dynamics of $F$ could be studied by analyzing how $\theta$ affects the coefficients of that differential equation.
+
+
+\ptitle{Changing the time-varying features}
+Maybe in SimHawNet, we want to tweak the time-varying features $x(t)$ (not the parameters) such that the future fairness measure $F(\Hcal_{t+\Delta_t})$ meets a certain criterion.
+
+\subsection*{Challenges and Clarifications} 
+
+\begin{itemize}
+    \item {\bf Choice of bias/fairness metric $F$:} For instance, supposing we have a fixed community structure $i\mapsto c_i\in \{1,\ldots,C\}$, we have intra and inter-community point processes with intensities $\lambda_w(t|\Hcal_t)$ and $\lambda_c(t|\Hcal_t)$  summed over all the intra/inter edges. We can measure fairness as an analogue of the edge-homophily ratio from \cite{zhuHomophilyGraphNeural}
+    \begin{align*}
+        F(t|\Hcal_t) = \frac{\lambda_w(t|\Hcal_t)}{\lambda_w(t|\Hcal_t) + \lambda_c(t|\Hcal_t)}.
+    \end{align*} 
+    
+    There, the numerator measures the intensity of intra-community interactions, while the denominator is the total interaction intensity. 
+    \item \textbf{Which $\theta$ and $\Pbb_{\theta}$:} for instance in SimHawNet the dependency of $\Lambda_{\theta}(t|\Hcal_t)$ in $\theta$ is highly complex in a sense and not much interpretable. So it is difficult to say "if you move $\theta$ in this direction this is how the bias measure will change". 
+    \item \textbf{Motivating the use of a continuous-time model:} if the goal of the study is to measure bias amplification from a generative model, in a sense the simpler the better and we should probably start with a discrete-time graph? Unless we justify from the start (as in SimHawNet) that we want something in continuous time. 
+\end{itemize}

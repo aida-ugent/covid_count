@@ -1,0 +1,597 @@
+\section{Basic Setup}
+
+For a given week, we observe for every individual $i$:
+
+\begin{itemize}
+    \item $V_i \in \{0,1\}$: vaccination status (1 if vaccinated, 0 if not)
+    \item $D_i \in \{0,1\}$: whether the individual died during that week
+    \item $S_i = 1 - D_i$: survival status (1 if survived, 0 if died)
+    \item $I_i \in \{0,1\}$: infection status (1 if infected, 0 if not)
+\end{itemize}
+
+Knowing that the individual got infected and vaccinated or not, you have a
+certain probability of dying (or surviving) during that week.
+
+What we want essentially is that vaccination reduces the probability of dying
+given infection:
+\begin{align*}
+    p(D_i=1 \mid I_i=1, V_i=1) < p(D_i=1 \mid I_i=1, V_i=0).
+\end{align*}
+
+\subsection{Vaccine Effectiveness (VE) Definition}
+
+The Vaccine Effectiveness (VE) is defined as the relative reduction in the
+probability of dying given infection for vaccinated vs unvaccinated
+individuals:
+\begin{align*}
+    e = 1 - \frac{p(D_i=1 \mid I_i=1, V_i=1)}{p(D_i=1 \mid I_i=1, V_i=0)}.
+\end{align*}
+
+\subsection{A Key Assumption: Negligible Non-Infected Mortality Rate}
+
+In principle, the probability of dying can be decomposed as
+\begin{align*}
+    p(D=1 \mid V=v)
+     & = p(D=1,I=1 \mid V=v) + p(D=1,I=0 \mid V=v)                                  \\
+     & = p(I=1 \mid V=v) p(D=1 \mid I=1,V=v) + p(I=0 \mid V=v) p(D=1 \mid I=0,V=v).
+\end{align*}
+
+Assume that vaccination does not change the probability of infection:
+\begin{align*}
+    p(I=1 \mid V=1) = p(I=1 \mid V=0) = q.
+\end{align*}
+
+Then
+\begin{align*}
+    p(D=1 \mid V=v) = q p(D=1 \mid I=1,V=v) + (1-q) p(D=1 \mid I=0,V=v).
+\end{align*}
+
+The negligible non-infected mortality rate assumption states that
+\begin{align*}
+    p(D=1 \mid I=0,V=v) \ll p(D=1 \mid I=1,V=v) \quad \text{for } v \in \{0,1\}.
+\end{align*}
+
+Under this assumption, we approximately have
+\begin{align*}
+    p(D=1 \mid V=v) \approx q p(D=1 \mid I=1,V=v).
+\end{align*}
+
+Hence
+\begin{align*}
+    \frac{p(D=1 \mid V=1)}{p(D=1 \mid V=0)} \approx \frac{p(D=1 \mid I=1,V=1)}{p(D=1 \mid I=1,V=0)}.
+\end{align*}
+
+As a result, the Vaccine Effectiveness can be approximated as
+\begin{align*}
+    e \approx 1 - \frac{p(D=1 \mid V=1)}{p(D=1 \mid V=0)}.
+\end{align*}
+
+If we take this as the \emph{definition} of $e$ at the population level, we get
+\begin{align*}
+    p(D=1 \mid V=1) = (1-e) p(D=1 \mid V=0).
+\end{align*}
+
+This means that the probability of dying when vaccinated is $1-e$ times the
+probability of dying if unvaccinated.
+
+\begin{itemize}
+    \item $e=1$: vaccine fully protective (death probability goes to zero)
+    \item $e=0$: no effect (same death probability in vaccinated and unvaccinated)
+    \item $e<0$: harmful effect (death probability larger in vaccinated)
+\end{itemize}
+
+\subsection{Expected Number of Lives Saved by the Vaccine}
+
+Let $c = p(V=1)$ be the vaccination coverage (probability of being vaccinated,
+typically estimated by the proportion of vaccinated people). Using the law of
+total probability:
+\begin{align*}
+    p(D=1)
+     & = p(D=1 \mid V=1) p(V=1) + p(D=1 \mid V=0) p(V=0) \\
+     & = (1-e) p(D=1 \mid V=0) c + p(D=1 \mid V=0) (1-c) \\
+     & = p(D=1 \mid V=0) [(1-e)c + (1-c)]                \\
+     & = p(D=1 \mid V=0) [c - ec + 1 - c]                \\
+     & = p(D=1 \mid V=0) (1 - ec).
+\end{align*}
+
+In contrast, in a counterfactual world with no vaccination (i.e., $V=0$ for
+everyone), the death probability would be $p(D=1 \mid V=0)$. From the relation
+above we have
+\begin{align*}
+    p(D=1 \mid V=0) = \frac{p(D=1)}{1-ec}.
+\end{align*}
+
+The expected number of deaths in the observed world is
+\begin{align*}
+    Y_{\text{obs}} = \mathbb{E}_{D \sim p(D)} \left[\sum_{i=1}^{m} D_i\right] = m p(D=1).
+\end{align*}
+
+The expected number of deaths in the counterfactual no-vaccine world is
+\begin{align*}
+    Y_0 = \mathbb{E}_{D \sim p(D \mid V=0)} \left[\sum_{i=1}^{m} D_i\right] = m p(D=1 \mid V=0) = m \frac{p(D=1)}{1-ec} = \frac{Y_{\text{obs}}}{1-ec}.
+\end{align*}
+
+Thus the expected number of lives saved by the vaccine is
+\begin{align*}
+    Y_0 - Y_{\text{obs}} = Y_{\text{obs}} \left(\frac{1}{1-ec} - 1\right) = Y_{\text{obs}} \frac{ec}{1-ec}.
+\end{align*}
+
+\subsubsection{Summary}
+
+Calculating the expected number of lives saved by the vaccine compared to no
+vaccine involves three steps:
+
+\begin{enumerate}
+    \item Vaccine Effectiveness (VE):
+          \begin{align*}
+              e = 1 - \frac{p(D=1 \mid V=1)}{p(D=1 \mid V=0)}, \quad p(D=1 \mid V=1) = (1-e) p(D=1 \mid V=0).
+          \end{align*}
+    \item Incorporate coverage $c = p(V=1)$ and decompose overall death probability to
+          get relationship between overall death probability and unvaccinated death
+          probability:
+          \begin{align*}
+              p(D=1)
+               & = p(D=1 \mid V=1) c + p(D=1 \mid V=0) (1-c)       \\
+               & = (1-e) p(D=1 \mid V=0) c + p(D=1 \mid V=0) (1-c) \\
+               & = p(D=1 \mid V=0) [(1-e)c + 1 - c]                \\
+               & = p(D=1 \mid V=0) (1 - ec).
+          \end{align*}
+
+          The above equation tells us that due to the fact that we have vaccinated, the
+          death probability was reduced by a factor $ec$ compared to a scenario where we
+          would not have vaccinated anyone. This allows us to deduce the counterfactual
+          \begin{align*}
+              p(D=1 \mid V=0) = \frac{p(D=1)}{1 - ec},
+          \end{align*}
+          which tells us that if we would not have vaccinated, we would have had a greater death risk (much greater, as $ec$ is typically close to $1$).
+
+    \item Number of lives saved:
+          \begin{itemize}
+              \item Expected deaths given no vaccinations:
+                    \begin{align*}
+                        \mathbb{E}_{D_i \sim p(D \mid V=0)} \left[\sum_{i=1}^{m} D_i\right] = m p(D=1 \mid V=0) = m \frac{p(D=1)}{1-ec}.
+                    \end{align*}
+
+              \item Expected deaths in the observed world (some vaccinated, some not):
+                    \begin{align*}
+                        \mathbb{E}_{D_i \sim p(D)} \left[\sum_{i=1}^{m} D_i\right] = m p(D=1).
+                    \end{align*}
+
+              \item Difference in expected deaths:
+                    \begin{align*}
+                        \mathbb{E}_{D_i \sim p(D \mid V=0)} \left[\sum_{i=1}^{m} D_i\right] - \mathbb{E}_{D_i \sim p(D)} \left[\sum_{i=1}^{m} D_i\right]
+                         & = m p(D=1) \left(\frac{1}{1-ec} - 1\right) \\
+                         & = m p(D=1) \frac{ec}{1-ec}                 \\
+                         & \approx Y \frac{ec}{1-ec},
+                    \end{align*}
+                    where $Y = \sum_{i=1}^{m} D_i$ is the observed number of deaths.
+          \end{itemize}
+\end{enumerate}
+
+\section{Stratification by Week}
+
+So far we did not index time explicitly. In practice, we repeat the same logic
+\emph{week by week}.
+
+Let $W_i$ be the week indicator for individual $i$, taking values in some set
+of weeks $\mathcal{W}$. Fix a week $w \in \mathcal{W}$ and restrict attention
+to individuals with $W_i=w$.
+
+Define
+\begin{align*}
+    p(D=1 \mid W=w) = \frac{1}{m_w} \sum_{i:W_i=w} D_i,
+\end{align*}
+where $m_w$ is the number of individuals in week $w$.
+
+In essence, all the previous formulas hold with the addition of the
+conditioning on $W=w$. In particular, the expected number of lives saved
+\emph{in week $w$} is
+\begin{align*}
+    ELS_w = \mathbb{E}[Y_{0,w} - Y_w] \approx Y_w \frac{e_w c_w}{1 - e_w c_w},
+\end{align*}
+with $Y_w = \sum_{i:W_i=w} D_i$. Summing over weeks yields the total expected lives saved:
+\begin{align*}
+    ELS = \sum_{w \in \mathcal{W}} ELS_w.
+\end{align*}
+
+\section{Several Vaccination Statuses (Multiple Doses)}
+
+Let's consider a single week (we drop the week index and conditioning for
+simplicity). We now generalise to the case where each individual may have
+received a certain number of doses.
+
+Let $V_i \in \{0,1,\ldots,5\}$ denote the number of doses received by
+individual $i$. Let $D \in \{0,1\}$ indicate death, as before.
+
+\subsection{Incremental Protection}
+
+Dose $d$ is considered beneficial if it lowers the conditional probability of
+death given infection relative to the previous dose:
+\begin{align*}
+    p(D=1 \mid V=d) < p(D=1 \mid V=d-1).
+\end{align*}
+
+Now, since the number of doses can be more than $1$, we define vaccine
+efficiency \emph{incrementally}, dose by dose. We thus define the
+\emph{incremental} vaccine efficiency of dose $d$ versus dose $d-1$ as
+\begin{align*}
+    e_{d,d-1} = 1 - \frac{p(D=1 \mid V=d)}{p(D=1 \mid V=d-1)}.
+\end{align*}
+
+If instead we measure dose $d$ relative to being unvaccinated, we obtain the
+\emph{cumulative} efficiency
+\begin{align*}
+    e_{d,0} = 1 - \frac{p(D=1 \mid V=d)}{p(D=1 \mid V=0)}.
+\end{align*}
+
+This is a different quantity, which measures by how much having received $d$
+doses overall reduces the risk of death compared to being unvaccinated:
+\begin{align*}
+    p(D=1 \mid V=d) = (1 - e_{d,0}) p(D=1 \mid V=0).
+\end{align*}
+
+Note that $e_{d,0}$ folds together the effect of all doses $1,\ldots,d$; it is
+not the marginal effect of the $d$-th dose alone:
+\begin{align*}
+    1 - e_{d,0}
+     & = \frac{p(D=1 \mid V=d)}{p(D=1 \mid V=0)}                   \\
+     & = \prod_{j=1}^{d} \frac{p(D=1 \mid V=j)}{p(D=1 \mid V=j-1)} \\
+     & = \prod_{j=1}^{d} (1 - e_{j,j-1}).
+\end{align*}
+
+So typically, the cumulative efficiency $e_{d,0}$ is (much) larger than the
+incremental efficiency $e_{d,d-1}$ of the last dose alone.
+
+\ptitle{One detail}
+In the appendix \cite{mesleEstimatedNumberLives2024} of \cite{mesleUPDATEDTijlEstimated2024}, the authors combine for each dose different VE estimates obtained from different studies.
+For some of these VE, the control group is unvaccinated individuals, while for others it is individuals having received the previous dose. They then combine these into a single VE estimate per dose. In the way they then use the VEs, it seems that they treat them as cumulative VEs versus unvaccinated. 
+
+
+\subsection{Incorporating the Time Since Last Dose}
+
+For each number of doses $d$, the efficiency may depend on the time since the
+last dose, denoted by $t$ (in weeks). To capture this, we may want to examine
+not $p(D=1 \mid V=d)$ but rather
+\begin{align*}
+    p(D=1 \mid V=d, T=t),
+\end{align*}
+where $T$ is the time since last dose for each individual.
+
+Similarly, we can define the incremental efficiency of having received dose $d$
+$t$ weeks ago versus dose $d-1$ $t'$ weeks ago as
+\begin{align*}
+    e_{d,d-1}(t,t') = 1 - \frac{p(D=1 \mid V=d, T=t)}{p(D=1 \mid V=d-1, T=t')}.
+\end{align*}
+
+This means that the probability of dying when having received dose $d$ $t$
+weeks ago is reduced by a factor $1 - e_{d,d-1}(t,t')$ compared to having
+received dose $d-1$ $t'$ weeks ago.
+
+The cumulative efficiency of having received dose $d$ $t$ weeks ago versus
+unvaccinated is
+\begin{align*}
+    e_{d,0}(t) = 1 - \frac{p(D=1 \mid V=d, T=t)}{p(D=1 \mid V=0)}.
+\end{align*}
+
+In the paper, the authors estimate the number of lives saved by each dose of
+the vaccine using the cumulative efficiency $e_{d,0}(t)$. In effect, what they
+do is consider two worlds: one where everyone has received $d$ doses, and one
+where no one was vaccinated.
+
+The steps to calculate the expected number of lives saved by each dose of the
+vaccine are: calculate or query the incremental VE for each dose $d$ at time
+$t$: $e_{d,d-1}(t)$, which satisfies
+\begin{align*}
+    p(D=1 \mid V=d, T=t) = (1 - e_{d,d-1}(t)) p(D=1 \mid V=d-1, T=t).
+\end{align*}
+
+That is, the probability of dying when having received dose $d$ at time $t$ is
+reduced by a factor $1 - e_{d,d-1}(t)$ compared to having received dose $d-1$
+at time $t$.
+
+\subsection{Decreasing Efficiency}
+
+We may suppose that the effectiveness $e$ depends on time since vaccination $t$
+(in weeks). The vaccine typically only becomes effective after a certain lag
+(e.g., 2 weeks) and then wanes over time. Thus we may write
+\begin{align*}
+    e(t) = \ind_{t > \text{lag}} \gamma^{t - \text{lag}},
+\end{align*}
+where $\ind$ is the indicator function.
+
+\section{Lives Saved Calculation Following \cite{mesleUPDATEDTijlEstimated2024}}
+
+They basically say that the risk of dying given $d$ dose s can be decomposed
+depending on the time since last dose $t$ as follows:
+\begin{align*}
+    p(D=1) = \sum_{d=1}^{D} \sum_{t=1}^{\infty} p(D=1 \mid V=d, T=t) p(V=d, T=t).
+\end{align*}
+
+In this formula:
+\begin{itemize}
+    \item $p(D=1 \mid V=d, T=t)$ is the death risk for individuals having received dose $d$ exactly $t$ weeks ago
+    \item $p(V=d, T=t) = c_{d,t}$ is the coverage (proportion of individuals having received dose $d$ exactly $t$ weeks ago)
+\end{itemize}
+
+This is the analogue of the Machado decomposition
+\begin{align*}
+    p(D=1) = p(D=1 \mid V=1) p(V=1) + p(D=1 \mid V=0) p(V=0).
+\end{align*}
+
+But now we have multiple doses and we also take into account the time since
+last dose.
+
+Decomposing the conditional death risk we get
+\begin{align*}
+    p(D=1 \mid V=d, T=t) = (1 - e_{d,t}) p(D=1 \mid V=0),
+\end{align*}
+where the efficiency $e_{d,t}$ depends on the dose $d$ and the time since last dose $t$ and is defined as:
+\begin{align*}
+    e_{d,t} = 1 - \frac{p(D=1 \mid V=d, T=t)}{p(D=1 \mid V=0)}.
+\end{align*}
+
+Note that this is the cumulative efficiency of dose $d$ at time $t$ versus
+unvaccinated, not the incremental efficiency versus dose $d-1$.
+
+While this number is not available in their study, they estimate this number as
+follows. They assume that there is an overall efficiency $e_d$ for dose $d$
+(not depending on time since last dose) and that the efficiency depends on time
+since last dose $t$ via a lag and waning factor $\gamma \approx 0.995$:
+\begin{align*}
+    e_{d,t} = \ind_{t > \tau(d)} e_d \gamma^{t - \tau(d)} + \ind_{t \leq \tau(d)} e_{d-1},
+\end{align*}
+where $\tau(d)$ is the lag time for dose $d$ (e.g., 2 weeks), and $e_0 = 0$ by convention. So this means that before the lag time, the efficiency is that of the previous dose, and after the lag time, the efficiency is that of dose $d$ multiplied by a waning factor.
+
+Given this, we obtain the death risk decomposition:
+\begin{align*}
+    p(D=1)
+     & = \sum_{d=1}^{D} \sum_{t=1}^{\infty} (1 - e_{d,t}) c_{d,t} p(D=1 \mid V=0) \\
+     & = F p(D=1 \mid V=0),
+\end{align*}
+where
+$F = \sum_{d=1}^{D} \sum_{t=1}^{\infty} (1 - e_{d,t}) c_{d,t}
+    = 1 - \sum_{d=1}^{D} \sum_{t=1}^{\infty} e_{d,t} c_{d,t}
+$
+is the overall protection factor of the observed vaccination programme.
+
+In the observed world, we get $Y_{\text{obs}} = m p(D=1)$ expected deaths,
+while in the counterfactual no-vaccine world, we would have had $Y_0 = m p(D=1
+    \mid V=0)$ expected deaths. Thus the expected number of lives saved by the
+vaccination programme is
+\begin{align*}
+    \Delta Y = Y_0 - Y_{\text{obs}} = m p(D=1 \mid V=0) - m p(D=1)
+     & = \left(\frac{1}{F} - 1\right) Y_{\text{obs}}                                                                                      \\
+     & = Y_{\text{obs}} \frac{1 - F}{F}                                                                                                   \\
+     & =Y_{\text{obs}} \frac{\sum_{d=1}^{D} \sum_{t=1}^{\infty} e_{d,t} c_{d,t}}{1 - \sum_{d=1}^{D} \sum_{t=1}^{\infty} e_{d,t} c_{d,t}}.
+\end{align*}
+
+However, it is important to note that this measures the lives saved by the
+whole vaccination programme, not by each dose separately.
+
+\subsection{Attribution by Dose}
+
+In their paper, Meslé et al. attempt to attribute the total number of lives
+saved by the vaccination programme to each dose separately. This seems to be
+done by splitting the total lives saved $\Delta Y$ proportionally to the
+contribution of each dose $d$ to the overall protection factor.
+
+\begin{align*}
+    \Delta Y   & = \sum_{d=1}^{D} \Delta Y_d                                                                                 \\
+    \Delta Y_d & = Y_{\text{obs}} \frac{\sum_{t=1}^{\infty} e_{d,t} c_{d,t}}{1 - \sum_{d=1}^{D} \sum_{t=1}^{\infty} e_{d,t} c_{d,t}}\\
+    &= \Delta Y \frac{\sum_{t=1}^{\infty} e_{d,t} c_{d,t}}{\sum_{d=1}^{D} \sum_{t=1}^{\infty} e_{d,t} c_{d,t}}.
+\end{align*}
+
+However, the misinterpretation lies in the fact that here each term $\Delta Y_d$ quantifies the estimated number of lives saved by having received the combination of the $d$ doses, which is different from the expected number of lives saved by the $d$-th dose specifically.
+
+Namely, in $\Delta Y_d$ we are looking at the people who have received indeed the $d$-th dose, but we don't know if their life was saved by the $d$-th dose or by the previous doses.
+
+
+
+\ptitle{How we could define the number of lives saved by each dose instead}
+\subsection{Attribution by Dose}
+
+In their paper, Meslé et al.\ attribute the total number of lives saved by the
+vaccination programme to each dose by splitting
+\(\Delta Y\) proportionally to the cumulative protection term
+\(\sum_t e_{d,t} c_{d,t}\). This yields the decomposition
+\begin{align*}
+    \Delta Y &= \sum_{d=1}^{D} \Delta Y_d,\\
+    \Delta Y_d
+        &= Y_{\text{obs}}
+           \frac{\sum_{t} e_{d,t} c_{d,t}}
+                {1 - \sum_{d'=1}^{D} \sum_{t} e_{d',t}\, c_{d',t}}
+        = \Delta Y
+          \frac{\sum_{t} e_{d,t} c_{d,t}}
+               {\sum_{d'=1}^{D}\sum_{t} e_{d',t} c_{d',t}}.
+\end{align*}
+
+However, this decomposition assigns to dose \(d\) the whole cumulative protection
+associated with having received \(d\) doses. It therefore estimates the number
+of lives saved among individuals who have received \(d\) doses, but it does not
+isolate the specific contribution of the \(d\)-th dose. In other words,
+\(\Delta Y_d\) is affected by the protection generated by doses
+\(1,\ldots,d-1\), because the cumulative VE \(e_{d,t}\) already incorporates the
+effects of all previous doses.
+
+\ptitle{How to define the number of lives saved by each dose}
+To attribute lives saved to each dose specifically, we must work with the
+\emph{incremental} protection added by dose \(d\). Let \(e_{d,t}\) denote the
+cumulative VE (relative to unvaccinated) for individuals who have received
+\(d\) doses and whose last dose occurred \(t\) weeks ago. These quantities
+encode the lag--and--waning model used earlier:
+\[
+    e_{d,t}
+    =
+    \begin{cases}
+        e_{d-1}, & t \le \tau(d),\\[4pt]
+        e_d\,\gamma^{\,t-\tau(d)}, & t > \tau(d),
+    \end{cases}
+\]
+with \(e_0=0\) by convention. Individuals with \(d\) doses in the population
+generally have different times since their most recent dose. Let
+\(c_{d,t}=p(V=d,T=t)\) denote the proportion of the population with dose \(d\)
+and time-since-dose \(t\). The population-level cumulative VE for dose \(d\) is
+obtained by aggregating over this distribution:
+\[
+    e_d
+    = \frac{\sum_{t} e_{d,t}\, c_{d,t}}
+           {\sum_{t} c_{d,t}}
+    = \frac{\sum_{t} e_{d,t}\, c_{d,t}}{c_d},
+\]
+where \(c_d = \sum_t c_{d,t}\) is the overall coverage of dose \(d\). Since
+\(c_{d,t}\) is a \emph{joint} probability, the weighting term
+\(\sum_t e_{d,t} c_{d,t}\) satisfies
+\begin{align*}
+    \sum_t e_{d,t} c_{d,t}
+    &= \sum_t \left(1 - \frac{p(D=1\mid V=d,T=t)}{p(D=1\mid V=0)}\right)
+              p(V=d,T=t)\\ 
+    &= \sum_t p(V=d,T=t)
+       - \sum_t \frac{p(D=1\mid V=d,T=t)}{p(D=1\mid V=0)}\, p(V=d,T=t)\\
+    &= \sum_t p(V=d,T=t)
+       - \sum_t \frac{p(D=1, V=d,T=t)}{p(D=1\mid V=0)}\, \\
+    &= c_d - \frac{p(D=1\mid V=d)}{p(D=1\mid V=0)} \sum_t p(V=d,T=t)\\
+    &= c_d - \frac{p(D=1\mid V=d)\,c_d}{p(D=1\mid V=0)},
+\end{align*}
+    
+which implies
+\[
+    e_d
+    = 1 - \frac{p(D=1\mid V=d)}{p(D=1\mid V=0)}.
+\]
+Thus \(e_d\) is the population-averaged fractional reduction in death risk for
+individuals with \(d\) doses, and all lag and waning effects remain fully
+encoded through the time-since-dose distribution \(c_{d,t}\).
+
+The \emph{incremental} protection provided specifically by dose \(d\) is
+\[
+    \Delta e_d = e_d - e_{d-1},
+\]
+which measures how much additional protection dose \(d\) contributes beyond dose
+\(d-1\). 
+
+Intuitively, if we consider the risk under dose \(d-1\) as the baseline, then dose \(d\)
+reduces this risk by a fraction \(\Delta e_d\):
+
+\begin{align*}
+    p(D=1 \mid V=d)
+     & = (1 - e_d) p(D=1 \mid V=0)                     \\
+     & = (1 - [e_{d-1} + \Delta e_d]) p(D=1 \mid V=0) \\
+     &=p(D=1 \mid V=d-1) - \Delta e_d\, p(D=1 \mid V=0).
+\end{align*}
+
+which shows that dose \(d\) reduces the death risk present after dose \(d-1\) by
+\(\Delta e_d\, p(D=1 \mid V=0)\).
+
+This relative reduction is different from the total risk reduction induced by $d$ doses of vaccines.
+
+
+Given the total number of lives saved by the vaccination programme
+\(\Delta Y\), the correct attribution of lives saved to dose \(d\) is
+\[
+    \Delta Y_d
+    = \Delta Y\,
+      \frac{\Delta e_d\, c_d}
+           {\sum_{j=1}^{D} \Delta e_j\, c_j}.
+\]
+This decomposition isolates the marginal contribution of each dose, separates
+it from the protection provided by earlier doses, and ensures that the
+dose-specific contributions sum to the total number of lives saved:
+\[
+    \sum_{d=1}^{D} \Delta Y_d = \Delta Y.
+\]
+
+
+% At first sight, one might hope to define the number of lives saved by dose $d$
+% by comparing the deaths under two programmes:
+% \[
+% Y^{(d)} = \text{expected deaths when doses }1,\dots,d\text{ are available},
+% \qquad
+% Y^{(d-1)} = \text{expected deaths when only doses }1,\dots,d-1\text{ are available},
+% \]
+% and then taking the difference
+% \[
+% \Delta Y_d^{\text{true}} = Y^{(d-1)} - Y^{(d)}.
+% \]
+% However, in our setting this quantity is \emph{not} identifiable from the data
+% used by Mesl\'e et al.
+
+% The core difficulty comes from the way vaccine efficiency is parameterised.
+% By construction, $e_{d,t}$ is the efficiency of having received dose $d$
+% \emph{exactly $t$ weeks ago}, relative to being unvaccinated. It is therefore
+% indexed by the dose number and by the time since that dose:
+% \[
+% p(D=1 \mid V=d, T=t) = (1-e_{d,t})\,p(D=1\mid V=0).
+% \]
+% Now consider an individual whose last dose is $d$ and who is currently in
+% state $(V=d,T=t)$, i.e.\ she received dose~$d$ exactly $t$ weeks ago.
+% If dose $d$ did not exist, this individual would instead have remained at
+% dose $d-1$. But crucially, she would not be $t$ weeks after dose $d-1$;
+% she would be $t'$ weeks after dose $d-1$, where $t'$ depends on her
+% personal gap between doses $d-1$ and $d$:
+% \[
+% t' = t + \Delta_i, \qquad
+% \Delta_i = \text{(time between dose $d-1$ and dose $d$ for individual $i$)}.
+% \]
+% The relevant counterfactual risk for this individual is therefore
+% $p(D=1 \mid V=d-1, T=t')$, which involves $e_{d-1,t'}$, not $e_{d-1,t}$.
+% To compute the expected deaths in a ``no dose $d$'' world, we would need the
+% \emph{joint} distribution of the times since dose $d-1$ and since dose $d$,
+% so that for each observed $(d,t)$ we could determine the corresponding
+% distribution of $t'$ under the counterfactual programme.
+
+% However, the inputs used by Mesl\'e et al.\ and in our derivation are only
+% \emph{marginal} summaries:
+% \begin{itemize}
+%     \item the cumulative efficiencies $e_{d,t}$ for each dose $d$ and time
+%           since that dose $t$;
+%     \item the coverage proportions $c_{d,t} = p(V=d,T=t)$, i.e.\ the fraction
+%           of individuals whose \emph{last} dose is $d$ and was given $t$ weeks ago.
+% \end{itemize}
+% These aggregated quantities do not contain the joint information on dose
+% intervals that would be needed to reconstruct $Y^{(d-1)}$ from $Y^{(d)}$.
+% In particular, any expression of the form
+% \[
+% \text{``incremental effect of dose $d$ at time $t$''} 
+% \approx e_{d,t} - e_{d-1,t}
+% \]
+% is not compatible with the definition of $e_{d,t}$: the correct comparison
+% would be between $e_{d,t}$ and $e_{d-1,t'}$ with $t'\neq t$ in general, and
+% $t'$ is not recoverable from the available summaries.
+
+% As a consequence, the programme-level overall protection factor
+% \[
+% S = \sum_{d=1}^{D} \sum_{t=1}^{\infty} e_{d,t} c_{d,t},
+% \]
+% and the associated total number of lives saved,
+% \[
+% \Delta Y = Y_0 - Y_{\text{obs}} = Y_{\text{obs}} \frac{S}{1-S},
+% \]
+% are identified (under the modelling assumptions on $e_{d,t}$), but the
+% dose-specific causal quantities $\Delta Y_d^{\text{true}}$ are not.
+
+% What we \emph{can} do is to form a purely descriptive decomposition of $S$
+% across doses by defining
+% \[
+% S_d := \sum_{t=1}^{\infty} e_{d,t} c_{d,t},
+% \qquad
+% S = \sum_{d=1}^{D} S_d,
+% \]
+% and the corresponding fractions
+% \[
+% w_d := \frac{S_d}{\sum_{j=1}^{D} S_j}.
+% \]
+% Here $S_d$ is the contribution of states with last dose $d$ to the overall
+% protection factor $S$, and $w_d$ is the proportion of $S$ associated with
+% such states. These quantities are well-defined and computable from the
+% available data, but they should be interpreted with care: $S_d$ and $w_d$
+% do \emph{not} equal the number or proportion of lives saved by dose $d$ in
+% a causal sense. They are descriptive allocations of the total programme
+% protection to different vaccination states, not estimates of
+% $\Delta Y_d^{\text{true}}$.
+
+% In summary, once the dependence of efficiency on the time since each dose is
+% taken seriously, the available aggregated data do not permit a principled
+% identification of the number of lives saved by each dose separately. Only the
+% total lives saved by the entire vaccination programme, and descriptive
+% dose-specific contributions to the overall protection factor, can be
+% reliably quantified.
