@@ -1,0 +1,1537 @@
+here() starts at /Users/raphaelromero/Work/aida_ugent/covid_count/code
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+
+Attaching package: ‘janitor’
+
+The following objects are masked from ‘package:stats’:
+
+    chisq.test, fisher.test
+
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ lubridate 1.9.4     ✔ readr     2.1.6
+✔ purrr     1.0.2     ✔ tibble    3.3.0
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ readr::col_factor() masks scales::col_factor()
+✖ purrr::discard()    masks scales::discard()
+✖ dplyr::filter()     masks stats::filter()
+✖ tibble::has_name()  masks assertthat::has_name()
+✖ dplyr::lag()        masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+
+Attaching package: ‘formattable’
+
+The following objects are masked from ‘package:scales’:
+
+    comma, percent, scientific
+
+The following object is masked from ‘package:patchwork’:
+
+    area
+
+
+Attaching package: ‘cowplot’
+
+The following object is masked from ‘package:lubridate’:
+
+    stamp
+
+The following object is masked from ‘package:patchwork’:
+
+    align_plots
+
+
+Attaching package: ‘zoo’
+
+The following objects are masked from ‘package:base’:
+
+    as.Date, as.Date.numeric
+
+
+Attaching package: ‘ggpubr’
+
+The following object is masked from ‘package:cowplot’:
+
+    get_legend
+
+[1] "=== Libraries loaded successfully ==="
+[1] "=== Setting user parameters ==="
+[1] "Period: Vaccination"
+[1] "Age group: Include finer older"
+[1] "Reporting week: 2023-W12"
+[1] "=== Sourcing functions ==="
+[1] "=== Functions sourced successfully ==="
+[1] "=== Creating output directories ==="
+[1] "=== Setting graphics environment ==="
+[1] "=== Setting calculations environment ==="
+[1] "=== Reading in data files ==="
+[1] "Loading helper datasets..."
+New names:
+• `` -> `...7`
+• `` -> `...8`
+Joining with `by = join_by(Year, CountryName, TargetGroup, Population,
+Original_updated)`
+Joining with `by = join_by(Year, CountryName, TargetGroup, Population,
+Original_updated)`
+[1] "Loading seroprevalence and VE data..."
+
+── Column specification ────────────────────────────────────────────────────────
+cols(
+  Authors = col_character(),
+  Year = col_character(),
+  Country = col_character(),
+  Sudy.population = col_character(),
+  Comparison.population = col_character(),
+  Vaccines.used = col_character(),
+  Variant = col_character(),
+  VE.Variant = col_character(),
+  Comments = col_character()
+)
+
+`summarise()` has grouped output by 'Variant'. You can override using the
+`.groups` argument.
+[1] "Loading main datasets (variants, deaths, cases, vaccines)..."
+[1] "Loading country-specific datasets..."
+[1] "Iceland"
+New names:
+• `` -> `...1`
+
+── Column specification ────────────────────────────────────────────────────────
+cols(
+  ...1 = col_character()
+)
+
+[1] "Ukraine"
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+New names:
+• `` -> `...2`
+• `` -> `...4`
+• `` -> `...5`
+• `` -> `...6`
+• `` -> `...7`
+• `` -> `...8`
+• `` -> `...9`
+• `` -> `...10`
+• `` -> `...11`
+[1] "England"
+
+── Column specification ────────────────────────────────────────────────────────
+cols(
+  DateUsedForStatisticsISO = col_character(),
+  ReportingCountry = col_character(),
+  Region = col_character(),
+  Vaccine = col_character(),
+  TargetGroup = col_character()
+)
+
+[1] "Israel"
+
+── Column specification ────────────────────────────────────────────────────────
+cols(
+  ReportCountry = col_character(),
+  DateUsedForStatistics = col_character(),
+  TargetGroup = col_character()
+)
+
+[1] "Israel vaccination"
+
+── Column specification ────────────────────────────────────────────────────────
+cols(
+  DateUsedForStatistics = col_character(),
+  Manufacturer_Desc = col_character(),
+  age_group = col_character()
+)
+
+[1] "Kosovo"
+[1] "Lithuania"
+[1] "Scotland"
+[1] "Scotland vaccination"
+[1] "Romania"
+
+── Column specification ────────────────────────────────────────────────────────
+cols(
+  .default = col_double(),
+  RecordId = col_character(),
+  RecordType = col_character(),
+  Subject = col_character(),
+  DataSource = col_character(),
+  DateUsedForStatisticsWeek = col_character(),
+  DateUsedForStatisticsISO = col_character(),
+  ReportingCountry = col_character(),
+  validFrom = col_datetime(format = "")
+)
+ℹ Use `spec()` for the full column specifications.
+
+[1] "Netherlands vaccination"
+[1] "Croatia"
+
+── Column specification ────────────────────────────────────────────────────────
+cols(
+  yearweek = col_character()
+)
+
+[1] "=== All data files loaded successfully ==="
+[1] "=== Determining countries to include in analysis ==="
+Called from: create.data.summary.table(deaths, vaccine, variants, country_codes, 
+    countries_partial_reporting, countries_no_reporting)
+Warning messages:
+1: package ‘ggplot2’ was built under R version 4.4.3 
+2: package ‘readr’ was built under R version 4.4.3 
+3: In dir.create("Outputs") : 'Outputs' already exists
+4: There was 1 warning in `mutate()`.
+ℹ In argument: `Study = group_indices(., Authors)`.
+Caused by warning:
+! The `...` argument of `group_indices()` is deprecated as of dplyr 1.0.0.
+ℹ Please `group_by()` first 
+5: There were 3 warnings in `mutate()`.
+The first warning was:
+ℹ In argument: `DoseFirst = as.numeric(DoseFirst)`.
+Caused by warning:
+! NAs introduced by coercion
+ℹ Run `dplyr::last_dplyr_warnings()` to see the 2 remaining warnings. 
+debug: mortality_data <- deaths %>% mutate(CountryName = ifelse(grepl("^UK-ENG_*", 
+    DataSource), "United Kingdom (England)", CountryName), CountryName = ifelse(grepl("^UK-NI_*", 
+    DataSource), "United Kingdom (Northern Ireland)", CountryName), 
+    CountryName = ifelse(grepl("^UK-SCOT_*", DataSource), "United Kingdom (Scotland)", 
+        CountryName), CountryName = ifelse(grepl("^UK-WALES_*", 
+        DataSource), "United Kingdom (Wales)", CountryName), 
+    CountryName = ifelse(CountryName == "Moldova", "Republic of Moldova", 
+        CountryName), CountryName = ifelse(CountryName == "Russia", 
+        "Russian Federation", CountryName)) %>% dplyr::select(CountryName, 
+    DateUsedForStatisticsISO | (starts_with("Deaths"))) %>% mutate(DateUsedForStatisticsISO = str_replace_all(DateUsedForStatisticsISO, 
+    "'", ""), DateUsedForStatisticsISO = str_replace(DateUsedForStatisticsISO, 
+    "W", ""), Period = ifelse(DateUsedForStatisticsISO %in% omicron.weeks, 
+    "Full analysis", "Pre-Omicron")) %>% group_by(CountryName, 
+    Period) %>% summarise(`Deaths_25-49` = sum(c(Deaths25.29F, 
+    Deaths25.29M, Deaths30.39F, Deaths30.39M, Deaths40.49F, Deaths40.49M), 
+    na.rm = TRUE), `Deaths_50-59` = sum(c(Deaths50.59F, Deaths50.59M), 
+    na.rm = TRUE), `Deaths_60+` = sum(c(Deaths60.64F, Deaths60.64M, 
+    Deaths65.69F, Deaths65.69M, Deaths70.74F, Deaths70.74M, Deaths75.79F, 
+    Deaths75.79M, Deaths80.F, Deaths80.M), na.rm = TRUE)) %>% 
+    ungroup() %>% mutate(`Deaths_60+` = ifelse(`Deaths_60+` == 
+    1, 0, `Deaths_60+`)) %>% group_by(CountryName, Period) %>% 
+    pivot_longer(cols = `Deaths_25-49`:`Deaths_60+`, names_to = "Age_group", 
+        values_to = "Counts") %>% ungroup() %>% mutate(Age_group = str_replace(Age_group, 
+    "Deaths_", ""), Mortality_data = ifelse(Counts > 0, "Yes", 
+    "No")) %>% select(-Counts) %>% mutate(Mortality_data = ifelse(CountryName %in% 
+    countries_partial_reporting & Period == "Full analysis", 
+    "No", Mortality_data))
+`summarise()` has grouped output by 'CountryName'. You can override using the
+`.groups` argument.
+debug: vaccine_data <- vaccine %>% full_join(England_vaccinations) %>% 
+    mutate(TargetGroup = str_replace(TargetGroup, "1_Age60+", 
+        "Age60")) %>% dplyr::select(ReportingCountry, DateUsedForStatisticsISO, 
+    Region, TargetGroup, Vaccine, DoseFirst, DoseSecond, DoseAdditional1) %>% 
+    mutate(ReportingCountry = ifelse(ReportingCountry == "UK" & 
+        Region == "UKM", "UKScotland", ReportingCountry), ReportingCountry = ifelse(ReportingCountry == 
+        "UK" & Region == "UKL", "UKWales", ReportingCountry), 
+        ReportingCountry = ifelse(ReportingCountry == "UK" & 
+            Region == "UK_ENG", "UKEngland", ReportingCountry)) %>% 
+    filter(TargetGroup %in% c("Age25_49", "Age50_59", "Age60+")) %>% 
+    mutate(TargetGroup = str_replace(TargetGroup, "_", "-")) %>% 
+    mutate(DateUsedForStatisticsISO = str_replace_all(DateUsedForStatisticsISO, 
+        "'", ""), DateUsedForStatisticsISO = str_replace(DateUsedForStatisticsISO, 
+        "W", ""), Period = ifelse(DateUsedForStatisticsISO %in% 
+        omicron.weeks, "Full analysis", "Pre-Omicron"))
+Joining with `by = join_by(DateUsedForStatisticsISO, ReportingCountry, Region,
+Vaccine, DoseFirst, DoseFirstRefused, DoseSecond, DoseAdditional1,
+DoseAdditional2, DoseAdditional3, DoseUnk, NumberDosesReceived,
+NumberDosesExported, Denominator, RecordId, TargetGroup, Source,
+NumberDosesAdministered)`
+debug: vaccine_data$report_country <- country_codes$report_country[match(vaccine_data$ReportingCountry, 
+    country_codes$ReportingCountry)]
+debug: vaccine_data <- vaccine_data %>% filter(!(report_country == "Republic of Moldova" & 
+    TargetGroup %in% c("Age25-49", "Age50-59"))) %>% group_by(report_country, 
+    Period, TargetGroup) %>% summarise(DoseFirst = sum(DoseFirst, 
+    na.rm = TRUE), DoseSecond = sum(DoseSecond, na.rm = TRUE), 
+    DoseAdditional1 = sum(DoseAdditional1, na.rm = TRUE)) %>% 
+    ungroup()
+`summarise()` has grouped output by 'report_country', 'Period'. You can
+override using the `.groups` argument.
+debug: vaccine_data <- vaccine_data %>% arrange(report_country, TargetGroup) %>% 
+    mutate(Age_group = str_replace(TargetGroup, "Age", ""), Vaccination_data = ifelse(DoseFirst > 
+        0 & DoseSecond > 0, "Yes", "No")) %>% select(-c(TargetGroup, 
+    DoseFirst, DoseSecond, DoseAdditional1)) %>% mutate(report_country = ifelse(report_country == 
+    "United Kingdom, England", "United Kingdom (England)", report_country), 
+    report_country = ifelse(report_country == "United Kingdom, Scotland", 
+        "United Kingdom (Scotland)", report_country), report_country = ifelse(report_country == 
+        "United Kingdom, Wales", "United Kingdom (Wales)", report_country), 
+    report_country = ifelse(report_country == "Kosovo (in accordance with Security Council resolution 1244 (1999))", 
+        "Kosovo", report_country)) %>% mutate(Vaccination_data = ifelse(report_country %in% 
+    countries_partial_reporting & Period == "Full analysis", 
+    "No", Vaccination_data)) %>% rename(CountryName = report_country)
+debug: GISAID_countries <- variants_GISAID %>% select(CountryName) %>% 
+    distinct()
+debug: GISAID_countries_full <- expand.grid(CountryName = GISAID_countries$CountryName, 
+    Period = c("Pre-Omicron", "Full analysis"), stringsAsFactors = FALSE)
+debug: variant_countries <- variants %>% mutate(CountryName = ifelse(str_detect(DataSource, 
+    "UK-WALES"), "United Kingdom (Wales)", CountryName), CountryName = ifelse(str_detect(DataSource, 
+    "UK-ENG"), "United Kingdom (England)", CountryName), CountryName = ifelse(str_detect(DataSource, 
+    "UK-SCOT"), "United Kingdom (Scotland)", CountryName), CountryName = ifelse(str_detect(DataSource, 
+    "UK-NI"), "United Kingdom (Northern Ireland)", CountryName)) %>% 
+    mutate(DateUsedForStatisticsWeek = str_replace(DateUsedForStatisticsWeek, 
+        "^'", ""), Period = ifelse(DateUsedForStatisticsWeek %in% 
+        omicron.weeks, "Full analysis", "Pre-Omicron")) %>% filter(NumberSequencedViruses > 
+    0, variant_out != "UNK") %>% filter(duplicate_to_drop == 
+    FALSE, sample == "Any", complete_denom == TRUE) %>% select(CountryName, 
+    Period) %>% distinct() %>% full_join(GISAID_countries_full) %>% 
+    distinct() %>% mutate(Variant_data = "Yes")
+Joining with `by = join_by(CountryName, Period)`
+debug: data_summary_table <- mortality_data %>% full_join(vaccine_data) %>% 
+    full_join(variant_countries) %>% distinct() %>% mutate(Mortality_data = ifelse(is.na(Mortality_data), 
+    "No", Mortality_data), Vaccination_data = ifelse(is.na(Vaccination_data), 
+    "No", Vaccination_data), Variant_data = ifelse(is.na(Variant_data), 
+    "No", Variant_data), Country_included = ifelse((Mortality_data == 
+    "Yes" & Vaccination_data == "Yes"), "Yes", ifelse((Mortality_data == 
+    "Yes" & Vaccination_data == "No"), "No", ifelse((Mortality_data == 
+    "No" & Vaccination_data == "Yes"), "No", "No")))) %>% mutate(Country_included = ifelse(CountryName %in% 
+    countries_partial_reporting & Period == "Full analysis", 
+    "No", Country_included), Country_included = ifelse(CountryName %in% 
+    countries_no_reporting, "No", Country_included), Mortality_data = ifelse(CountryName == 
+    "Iceland", "Yes", Mortality_data), Country_included = ifelse(CountryName == 
+    "Iceland", "Yes", Country_included)) %>% arrange(CountryName)
+Joining with `by = join_by(CountryName, Period, Age_group)`
+Joining with `by = join_by(CountryName, Period)`
+debug: mortality_data <- deaths %>% mutate(CountryName = ifelse(grepl("^UK-ENG_*", 
+    DataSource), "United Kingdom (England)", CountryName), CountryName = ifelse(grepl("^UK-NI_*", 
+    DataSource), "United Kingdom (Northern Ireland)", CountryName), 
+    CountryName = ifelse(grepl("^UK-SCOT_*", DataSource), "United Kingdom (Scotland)", 
+        CountryName), CountryName = ifelse(grepl("^UK-WALES_*", 
+        DataSource), "United Kingdom (Wales)", CountryName), 
+    CountryName = ifelse(CountryName == "Moldova", "Republic of Moldova", 
+        CountryName), CountryName = ifelse(CountryName == "Russia", 
+        "Russian Federation", CountryName)) %>% dplyr::select(CountryName, 
+    DateUsedForStatisticsISO | (starts_with("Deaths"))) %>% mutate(DateUsedForStatisticsISO = str_replace_all(DateUsedForStatisticsISO, 
+    "'", ""), DateUsedForStatisticsISO = str_replace(DateUsedForStatisticsISO, 
+    "W", ""), Period = ifelse(DateUsedForStatisticsISO %in% omicron.weeks, 
+    "Full analysis", "Pre-Omicron")) %>% group_by(CountryName, 
+    Period) %>% summarise(`Deaths_60-69` = sum(c(Deaths60.64F, 
+    Deaths60.64M, Deaths65.69F, Deaths65.69M), na.rm = TRUE), 
+    `Deaths_70-79` = sum(c(Deaths70.74F, Deaths70.74M, Deaths75.79F, 
+        Deaths75.79M, Deaths80.F, Deaths80.M), na.rm = TRUE), 
+    `Deaths_80+` = sum(c(Deaths80.F, Deaths80.M), na.rm = TRUE)) %>% 
+    ungroup() %>% group_by(CountryName, Period) %>% pivot_longer(cols = `Deaths_60-69`:`Deaths_80+`, 
+    names_to = "Age_group", values_to = "Counts") %>% ungroup() %>% 
+    mutate(Age_group = str_replace(Age_group, "Deaths_", ""), 
+        Mortality_data = ifelse(Counts > 0, "Yes", "No")) %>% 
+    select(-Counts) %>% mutate(Mortality_data = ifelse(CountryName %in% 
+    countries_partial_reporting & Period == "Full analysis", 
+    "No", Mortality_data))
+`summarise()` has grouped output by 'CountryName'. You can override using the
+`.groups` argument.
+debug: vaccine_data <- vaccine %>% full_join(England_vaccinations) %>% 
+    mutate(TargetGroup = str_replace(TargetGroup, "1_Age60+", 
+        "Age60")) %>% dplyr::select(ReportingCountry, DateUsedForStatisticsISO, 
+    Region, TargetGroup, Vaccine, DoseFirst, DoseSecond, DoseAdditional1) %>% 
+    mutate(ReportingCountry = ifelse(ReportingCountry == "UK" & 
+        Region == "UKM", "UKScotland", ReportingCountry), ReportingCountry = ifelse(ReportingCountry == 
+        "UK" & Region == "UKL", "UKWales", ReportingCountry), 
+        ReportingCountry = ifelse(ReportingCountry == "UK" & 
+            Region == "UK_ENG", "UKEngland", ReportingCountry)) %>% 
+    filter(TargetGroup %in% c("Age60_69", "Age70_79", "Age80+")) %>% 
+    mutate(TargetGroup = str_replace(TargetGroup, "_", "-"), 
+        DateUsedForStatisticsISO = str_replace(DateUsedForStatisticsISO, 
+            "W", ""), Period = ifelse(DateUsedForStatisticsISO %in% 
+            omicron.weeks, "Full analysis", "Pre-Omicron"))
+Joining with `by = join_by(DateUsedForStatisticsISO, ReportingCountry, Region,
+Vaccine, DoseFirst, DoseFirstRefused, DoseSecond, DoseAdditional1,
+DoseAdditional2, DoseAdditional3, DoseUnk, NumberDosesReceived,
+NumberDosesExported, Denominator, RecordId, TargetGroup, Source,
+NumberDosesAdministered)`
+debug: vaccine_data$report_country <- country_codes$report_country[match(vaccine_data$ReportingCountry, 
+    country_codes$ReportingCountry)]
+debug: vaccine_data <- vaccine_data %>% group_by(report_country, Period, 
+    TargetGroup) %>% summarise(DoseFirst = sum(DoseFirst, na.rm = TRUE), 
+    DoseSecond = sum(DoseSecond, na.rm = TRUE), DoseAdditional1 = sum(DoseAdditional1, 
+        na.rm = TRUE)) %>% ungroup()
+`summarise()` has grouped output by 'report_country', 'Period'. You can
+override using the `.groups` argument.
+debug: vaccine_data <- vaccine_data %>% arrange(report_country, TargetGroup) %>% 
+    mutate(Age_group = str_replace(TargetGroup, "Age", ""), Vaccination_data = ifelse(DoseFirst > 
+        0 & DoseSecond > 0, "Yes", "No")) %>% select(-c(TargetGroup, 
+    DoseFirst, DoseSecond, DoseAdditional1)) %>% mutate(report_country = ifelse(report_country == 
+    "United Kingdom, England", "United Kingdom (England)", report_country), 
+    report_country = ifelse(report_country == "United Kingdom, Scotland", 
+        "United Kingdom (Scotland)", report_country), report_country = ifelse(report_country == 
+        "United Kingdom, Wales", "United Kingdom (Wales)", report_country), 
+    report_country = ifelse(report_country == "Kosovo (in accordance with Security Council resolution 1244 (1999))", 
+        "Kosovo", report_country)) %>% mutate(Vaccination_data = ifelse(report_country %in% 
+    countries_partial_reporting & Period == "Full analysis", 
+    "No", Vaccination_data)) %>% rename(CountryName = report_country)
+debug: data_summary_table_short <- mortality_data %>% full_join(vaccine_data) %>% 
+    distinct() %>% mutate(Mortality_data = ifelse(Mortality_data == 
+    "Yes", 1, 0), Vaccination_data = ifelse(Vaccination_data == 
+    "Yes", 1, 0)) %>% group_by(CountryName, Period) %>% summarise(Mortality_data = sum(Mortality_data, 
+    na.rm = TRUE), Vaccination_data = sum(Vaccination_data, na.rm = TRUE)) %>% 
+    ungroup() %>% mutate(Mortality_data = ifelse(Mortality_data == 
+    3, "Yes", "No"), Vaccination_data = ifelse(Vaccination_data == 
+    3, "Yes", "No")) %>% add_column(Age_group = "Finer older", 
+    .after = "Period") %>% mutate(Country_included = ifelse((Mortality_data == 
+    "Yes" & Vaccination_data == "Yes"), "Yes", ifelse((Mortality_data == 
+    "Yes" & Vaccination_data == "No"), "No", ifelse((Mortality_data == 
+    "No" & Vaccination_data == "Yes"), "No", "No"))), Mortality_data = ifelse(CountryName == 
+    "Iceland", "Yes", Mortality_data), Country_included = ifelse(CountryName == 
+    "Iceland", "Yes", Country_included), Mortality_data = ifelse(CountryName == 
+    "Israel", "No", Mortality_data), Vaccination_data = ifelse(CountryName == 
+    "Israel", "No", Vaccination_data), Country_included = ifelse(CountryName == 
+    "Israel", "No", Country_included))
+Joining with `by = join_by(CountryName, Period, Age_group)`
+`summarise()` has grouped output by 'CountryName'. You can override using the
+`.groups` argument.
+debug: data_summary_table_final <- full_join(data_summary_table, data_summary_table_short) %>% 
+    arrange(CountryName, Period, Age_group) %>% fill(Variant_data, 
+    .direction = "down")
+Joining with `by = join_by(CountryName, Period, Age_group, Mortality_data,
+Vaccination_data, Country_included)`
+debug: return(data_summary_table_final)
+[1] "Countries included before age group filtering:"
+[1] "Number of countries included: 54"
+[1] "Number of countries included: 39"
+[1] "=== Processing variant waves ==="
+`summarise()` has grouped output by 'CountryName', 'Variant',
+'proportion_denominator'. You can override using the `.groups` argument.
+Joining with `by = join_by(CountryName, year_week)`
+Joining with `by = join_by(CountryName, Variant)`
+Joining with `by = join_by(CountryName, Variant, start)`
+Joining with `by = join_by(CountryName, Variant, start, end)`
+Joining with `by = join_by(CountryName, Variant, start, end)`
+`summarise()` has grouped output by 'Variant'. You can override using the
+`.groups` argument.
+Joining with `by = join_by(Variant)`
+`summarise()` has grouped output by 'Variant'. You can override using the
+`.groups` argument.
+Joining with `by = join_by(year_week)`
+[1] "=== Cleaning mortality data (broad age groups) ==="
+Joining with `by = join_by(year_week, `25-29`, `30-39`, `40-49`, `50-59`,
+`60-64`, `65-69`, `70-74`, `75-79`, `80+`)`
+Joining with `by = join_by(year_week, `25-29`, `30-39`, `40-49`, `50-59`,
+`60-64`, `65-69`, `70-74`, `75-79`, `80+`)`
+Joining with `by = join_by(year_week, `25-29`, `30-39`, `40-49`, `50-59`,
+`60-64`, `65-69`, `70-74`, `75-79`, `80+`)`
+`summarise()` has grouped output by 'CountryName', 'Period', 'year_week'. You
+can override using the `.groups` argument.
+[1] "=== Cleaning vaccination data (broad age groups) ==="
+Joining with `by = join_by(DateUsedForStatisticsISO, ReportingCountry, Region,
+Vaccine, DoseFirst, DoseFirstRefused, DoseSecond, DoseAdditional1,
+DoseAdditional2, DoseAdditional3, DoseUnk, NumberDosesReceived,
+NumberDosesExported, Denominator, RecordId, TargetGroup, Source,
+NumberDosesAdministered)`
+Joining with `by = join_by(DateUsedForStatisticsISO, Region, ReportingCountry,
+TargetGroup, DoseFirst, DoseSecond, DoseAdditional1, DoseAdditional2,
+DoseAdditional3, Vaccine)`
+Joining with `by = join_by(targetgroup, dosefirst, dosesecond, doseadditional1,
+doseadditional2, vaccine, report_country, year_week)`
+Joining with `by = join_by(region, targetgroup, dosefirst, dosesecond,
+doseadditional1, doseadditional2, doseadditional3, vaccine, report_country,
+year_week)`
+Joining with `by = join_by(report_country, year_week, targetgroup, dosefirst,
+dosesecond, doseadditional1, doseadditional2, vaccine)`
+Joining with `by = join_by(ReportCountry, year_week, TargetGroup, dosefirst,
+dosesecond, doseadditional1, doseadditional2, doseadditional3, pretty_vaccine,
+Year)`
+`summarise()` has grouped output by 'ReportCountry', 'TargetGroup',
+'year_week'. You can override using the `.groups` argument.
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Dose)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Dose)`
+Joining with `by = join_by(year_week)`
+`summarise()` has grouped output by 'TargetGroup'. You can override using the
+`.groups` argument.
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3, id)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3, id)`
+`summarise()` has grouped output by 'ReportCountry', 'TargetGroup',
+'year_week'. You can override using the `.groups` argument.
+[1] "=== Cleaning mortality data (finer age groups) ==="
+Joining with `by = join_by(year_week, `25-29`, `30-39`, `40-49`, `50-59`,
+`60-64`, `65-69`, `70-74`, `75-79`, `80+`)`
+Joining with `by = join_by(year_week, `25-29`, `30-39`, `40-49`, `50-59`,
+`60-64`, `65-69`, `70-74`, `75-79`, `80+`)`
+Joining with `by = join_by(year_week, `25-29`, `30-39`, `40-49`, `50-59`,
+`60-64`, `65-69`, `70-74`, `75-79`, `80+`)`
+Joining with `by = join_by(CountryName, Period, year_week, age_group,
+DeathsObserved)`
+Joining with `by = join_by(CountryName, Period, year_week, age_group,
+DeathsObserved)`
+`summarise()` has grouped output by 'CountryName', 'Period', 'year_week'. You
+can override using the `.groups` argument.
+Joining with `by = join_by(ReportCountry, Period, year_week, TargetGroup,
+DeathsObserved)`
+Joining with `by = join_by(ReportCountry, Period, year_week, TargetGroup,
+DeathsObserved)`
+Joining with `by = join_by(ReportCountry, Period, year_week, TargetGroup,
+DeathsObserved)`
+Joining with `by = join_by(ReportCountry, Period, year_week, TargetGroup,
+DeathsObserved)`
+[1] "Countries in deaths_age_finer after cleaning: 50"
+[1] "=== Cleaning vaccination data (finer age groups) ==="
+`summarise()` has grouped output by 'DateUsedForStatisticsISO', 'Region',
+'ReportingCountry', 'TargetGroup'. You can override using the `.groups`
+argument.
+Joining with `by = join_by(DateUsedForStatisticsISO, ReportingCountry, Region,
+Vaccine, DoseFirst, DoseFirstRefused, DoseSecond, DoseAdditional1,
+DoseAdditional2, DoseAdditional3, DoseUnk, NumberDosesReceived,
+NumberDosesExported, Denominator, RecordId, TargetGroup, Source,
+NumberDosesAdministered)`
+Joining with `by = join_by(DateUsedForStatisticsISO, Region, ReportingCountry,
+TargetGroup, DoseFirst, DoseSecond, DoseAdditional1, DoseAdditional2,
+DoseAdditional3, Vaccine)`
+Joining with `by = join_by(targetgroup, dosefirst, dosesecond, doseadditional1,
+doseadditional2, vaccine, report_country)`
+Joining with `by = join_by(region, targetgroup, dosefirst, dosesecond,
+doseadditional1, doseadditional2, doseadditional3, vaccine, report_country,
+year_week)`
+Joining with `by = join_by(report_country, year_week, targetgroup, dosefirst,
+dosesecond, doseadditional1, doseadditional2, vaccine)`
+Joining with `by = join_by(ReportCountry, year_week, TargetGroup, dosefirst,
+dosesecond, doseadditional1, doseadditional2, doseadditional3, pretty_vaccine,
+Year)`
+`summarise()` has grouped output by 'ReportCountry', 'TargetGroup',
+'year_week'. You can override using the `.groups` argument.
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Dose)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Dose)`
+Joining with `by = join_by(year_week)`
+`summarise()` has grouped output by 'TargetGroup'. You can override using the
+`.groups` argument.
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3, id)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3, id)`
+`summarise()` has grouped output by 'ReportCountry', 'TargetGroup',
+'year_week'. You can override using the `.groups` argument.
+[1] "Countries in vax_clean_finer after cleaning: 38"
+[1] "=== Preparing data for calculations ==="
+[1] "Countries in countries_included: 34"
+[1] "First 10 countries:"
+ [1] "Austria" "Belgium" "Croatia" "Cyprus"  "Czechia" "Denmark" "Estonia"
+ [8] "Finland" "France"  "Germany"
+[1] "Countries in deaths_age_temp1: 29"
+[1] "Countries in vax_clean_temp1: 29"
+Joining with `by = join_by(ReportCountry, Period, year_week, TargetGroup,
+DeathsObserved)`
+Joining with `by = join_by(ReportCountry, TargetGroup, year_week, Denominator,
+FirstDose, SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3,
+nFirstDose, nSecondDose, nDoseAdditional1, nDoseAdditional2, nDoseAdditional3,
+pcFirstDose, pcSecondDose, pcDoseAdditional1, pcDoseAdditional2,
+pcDoseAdditional3)`
+[1] "After full_join - Countries in deaths_age: 34"
+[1] "After full_join - Countries in vax_clean: 34"
+[1] "Period selected: full analysis; age group selected DOES include finer older ages and 60+ for 4 countries"
+[1] "=== Calculating vaccination metrics ==="
+Joining with `by = join_by(ReportCountry, year_week, Dose)`
+`summarise()` has grouped output by 'ReportCountry', 'TargetGroup'. You can
+override using the `.groups` argument.
+Joining with `by = join_by(ReportCountry, year_week, TargetGroup, FirstDose,
+SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3, Denominator)`
+`summarise()` has grouped output by 'TargetGroup'. You can override using the
+`.groups` argument.
+Joining with `by = join_by(TargetGroup, FirstDose, SecondDose, DoseAdditional1,
+DoseAdditional2, DoseAdditional3, TotalDoses, Denominator)`
+`summarise()` has grouped output by 'ReportCountry'. You can override using the
+`.groups` argument.
+Joining with `by = join_by(ReportCountry, TargetGroup, nFirstDose, nSecondDose,
+nDoseAdditional1, nDoseAdditional2, nDoseAdditional3, Denominator)`
+`summarise()` has grouped output by 'ReportCountry', 'TargetGroup'. You can
+override using the `.groups` argument.
+Joining with `by = join_by(ReportCountry, year_week, TargetGroup, FirstDose,
+SecondDose, DoseAdditional1, DoseAdditional2, DoseAdditional3, Denominator)`
+[1] "=== Running main analysis (no sensitivity) ==="
+[1] "Calculating expected deaths..."
+Joining with `by = join_by(ReportCountry, year_week, TargetGroup)`
+Joining with `by = join_by(ReportCountry, Variant)`
+[1] "=== Saving summary results to CSV ==="
+[1] "Summary saved to: Outputs/Summary_results_by_country_age_2023-W12.csv"
+[1] "Variant breakdown saved to: Outputs/Summary_results_by_country_age_variant_2023-W12.csv"
+[1] "=== Rendering output report ==="
+
+
+processing file: Deaths_averted_visual_outputs_update.Rmd
+1/13           
+2/13 [setup]   
+3/13           
+4/13 [Figure 1]
+Error in !continue : invalid argument type
+Calls: source ... eng_r -> in_input_dir -> in_dir -> evaluate -> <Anonymous>
+In addition: There were 13 warnings (use warnings() to see them)
+
+Quitting from lines 18-22 [Figure 1] (Deaths_averted_visual_outputs_update.Rmd)
